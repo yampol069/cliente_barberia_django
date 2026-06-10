@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Perfil - Estilo & Elegancia</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-volver {
+            background: #6c757d;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Mi Perfil</h2>
+        <form method="post">
+            {% csrf_token %}
+            <label>Nombre:</label>
+            <input type="text" name="first_name" value="{{ request.user.first_name }}" required>
+            
+            <label>Apellido:</label>
+            <input type="text" name="last_name" value="{{ request.user.last_name }}" required>
+            
+            <label>Email:</label>
+            <input type="email" name="email" value="{{ request.user.email }}" required>
+            
+            <label>Teléfono:</label>
+            <input type="text" name="telefono" value="{{ request.user.cliente.telefono }}">
+            
+            <button type="submit">Guardar cambios</button>
+        </form>
+        <a href="{% url 'dashboard' %}" class="btn-voltar" style="display: inline-block; margin-top: 20px;">← Volver al dashboard</a>
+    </div>
+</body>
+</html>
